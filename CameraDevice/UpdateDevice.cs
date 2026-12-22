@@ -55,7 +55,7 @@ namespace CameraDevice
                 if (numbers2 == 0)
                 {
                     labelUpdate.Text = "No new updates available for \nCamera Device operating system.";
-                    buttonUpdate.Enabled = true;
+                    buttonUpdate.Enabled = false;
                     pictureBoxStatus.Image = Image.FromFile("Pictures\\green.png");
                 }
                 else
@@ -68,7 +68,8 @@ namespace CameraDevice
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message, "Camera Device");
+                labelUpdate.Text = "Error occurred while checking for \nCamera Device operating system updates.";
+                buttonUpdate.Enabled = false;
                 pictureBoxStatus.Image = Image.FromFile("Pictures\\red.png");
             }
         }

@@ -60,6 +60,7 @@
             restartDeviceToolStripMenuItem = new ToolStripMenuItem();
             shutdownDeviceToolStripMenuItem = new ToolStripMenuItem();
             updateDeviceToolStripMenuItem = new ToolStripMenuItem();
+            turnOffLampToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripSeparator();
@@ -83,6 +84,9 @@
             labelCamera2 = new Label();
             labelFileDuration = new Label();
             labelSensor3 = new Label();
+            toolStripSeparator3 = new ToolStripSeparator();
+            toolStripSeparator4 = new ToolStripSeparator();
+            restartServiceToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             contextMenuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)axWindowsMediaPlayer1).BeginInit();
@@ -213,7 +217,7 @@
             // 
             // toolsToolStripMenuItem
             // 
-            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { clearLogsToolStripMenuItem, toolStripSeparator1, boldTextToolStripMenuItem, fontSizeToolStripMenuItem, settingsToolStripMenuItem, toolStripSeparator2, controlDeviceToolStripMenuItem });
+            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { clearLogsToolStripMenuItem, toolStripSeparator1, boldTextToolStripMenuItem, fontSizeToolStripMenuItem, settingsToolStripMenuItem, toolStripSeparator2, controlDeviceToolStripMenuItem, turnOffLampToolStripMenuItem });
             toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             toolsToolStripMenuItem.Size = new Size(47, 20);
             toolsToolStripMenuItem.Text = "Tools";
@@ -281,7 +285,7 @@
             // 
             // controlDeviceToolStripMenuItem
             // 
-            controlDeviceToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { restartDeviceToolStripMenuItem, shutdownDeviceToolStripMenuItem, updateDeviceToolStripMenuItem });
+            controlDeviceToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { updateDeviceToolStripMenuItem, toolStripSeparator3, restartDeviceToolStripMenuItem, shutdownDeviceToolStripMenuItem, toolStripSeparator4, restartServiceToolStripMenuItem });
             controlDeviceToolStripMenuItem.Name = "controlDeviceToolStripMenuItem";
             controlDeviceToolStripMenuItem.Size = new Size(180, 22);
             controlDeviceToolStripMenuItem.Text = "Control Device";
@@ -289,23 +293,30 @@
             // restartDeviceToolStripMenuItem
             // 
             restartDeviceToolStripMenuItem.Name = "restartDeviceToolStripMenuItem";
-            restartDeviceToolStripMenuItem.Size = new Size(180, 22);
+            restartDeviceToolStripMenuItem.Size = new Size(232, 22);
             restartDeviceToolStripMenuItem.Text = "Restart Device";
             restartDeviceToolStripMenuItem.Click += restartDeviceToolStripMenuItem_Click_1;
             // 
             // shutdownDeviceToolStripMenuItem
             // 
             shutdownDeviceToolStripMenuItem.Name = "shutdownDeviceToolStripMenuItem";
-            shutdownDeviceToolStripMenuItem.Size = new Size(180, 22);
+            shutdownDeviceToolStripMenuItem.Size = new Size(232, 22);
             shutdownDeviceToolStripMenuItem.Text = "Shutdown Device";
             shutdownDeviceToolStripMenuItem.Click += shutdownDeviceToolStripMenuItem_Click_1;
             // 
             // updateDeviceToolStripMenuItem
             // 
             updateDeviceToolStripMenuItem.Name = "updateDeviceToolStripMenuItem";
-            updateDeviceToolStripMenuItem.Size = new Size(180, 22);
+            updateDeviceToolStripMenuItem.Size = new Size(232, 22);
             updateDeviceToolStripMenuItem.Text = "Update Device";
             updateDeviceToolStripMenuItem.Click += updateDeviceToolStripMenuItem_Click;
+            // 
+            // turnOffLampToolStripMenuItem
+            // 
+            turnOffLampToolStripMenuItem.Name = "turnOffLampToolStripMenuItem";
+            turnOffLampToolStripMenuItem.Size = new Size(180, 22);
+            turnOffLampToolStripMenuItem.Text = "Turn Off Lamp";
+            turnOffLampToolStripMenuItem.Click += turnOffLampToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
             // 
@@ -510,6 +521,23 @@
             labelSensor3.TabIndex = 19;
             labelSensor3.Text = "label1";
             // 
+            // toolStripSeparator3
+            // 
+            toolStripSeparator3.Name = "toolStripSeparator3";
+            toolStripSeparator3.Size = new Size(229, 6);
+            // 
+            // toolStripSeparator4
+            // 
+            toolStripSeparator4.Name = "toolStripSeparator4";
+            toolStripSeparator4.Size = new Size(229, 6);
+            // 
+            // restartServiceToolStripMenuItem
+            // 
+            restartServiceToolStripMenuItem.Name = "restartServiceToolStripMenuItem";
+            restartServiceToolStripMenuItem.Size = new Size(232, 22);
+            restartServiceToolStripMenuItem.Text = "Restart Camera Device Service";
+            restartServiceToolStripMenuItem.Click += restartServiceToolStripMenuItem_Click;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -604,5 +632,9 @@
         private ToolStripMenuItem shutdownDeviceToolStripMenuItem;
         private Label labelSensor3;
         private ToolStripMenuItem updateDeviceToolStripMenuItem;
+        private ToolStripMenuItem turnOffLampToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator3;
+        private ToolStripSeparator toolStripSeparator4;
+        private ToolStripMenuItem restartServiceToolStripMenuItem;
     }
 }

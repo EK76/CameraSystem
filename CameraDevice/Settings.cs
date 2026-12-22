@@ -32,15 +32,16 @@ namespace CameraDevice
         //string user = "cameraruser";
         string password;
         //    string host = "cameradevice";
-        int setChoice, setChoice2, setChoice3, setChoice4, setChoice5, setChoice6;
+        int setChoice, setChoice2, setChoice3, setChoice4, setChoice5, setChoice6, setChoice7, setChoice8;
         int checkState = 0;
-        bool checkChanges = false, checkEmail, noneEmail;
+        bool checkChanges, checkEmail, noneEmail;
         private void FormSettings_Load(object sender, EventArgs e)
         {
             connString = HomeAssistant.Properties.Settings.Default.Database;
             password = HomeAssistant.Properties.Settings.Default.Password;
             try
             {
+
                 MySqlConnection conn = new MySqlConnection(connString);
                 conn.Open();
                 checkString = "select * from settings;";
@@ -64,6 +65,7 @@ namespace CameraDevice
                     setChoice4 = reader.GetInt32("camera1");
                     setChoice5 = reader.GetInt32("camera2");
                     setChoice6 = reader.GetInt32("motionchoice3");
+                    setChoice7 = reader.GetInt32("lamp1");
                 }
                 conn.Close();
 
@@ -146,20 +148,33 @@ namespace CameraDevice
                 }
 
 
-                /* if (setChoice4 == 0)
-                 {
-                     checkBoxUsbCamera2.Enabled = false;
-                 }
+                switch (setChoice7)
+                {
+                    case 0:
+                        checkBoxLamp1.Checked = false;
+                        checkBoxLampDisable.Checked = false;
+                        checkBoxLampDisable.Enabled = false;
+                        break;
+                    case 1:
+                        checkBoxLamp1.Checked = true;
+                        checkBoxLampDisable.Checked = false;
+                        checkBoxLampDisable.Enabled = true;
+                        break;
+                    case 2:
+                        checkBoxLamp1.Checked = true;
+                        checkBoxLampDisable.Checked = true;
+                        checkBoxLampDisable.Enabled = true;
+                        break;
+                }
 
-
-                 if (setChoice5 == 0)
-                 {
-                     checkBoxUsbCamera1.Enabled = false;
-                 }*/
-
-                buttonOk.Enabled = false;
-
-
+                if ((textBoxStream.Text.Length > 0) && (textBoxEmailadress.Text.Length > 0))
+                {
+                    buttonOk.Enabled = true;
+                }
+                else
+                {
+                    buttonOk.Enabled = false;
+                }
             }
             catch (Exception i)
             {
@@ -170,7 +185,6 @@ namespace CameraDevice
 
         private void buttonOk_Click(object sender, EventArgs e)
         {
-            checkChanges = true;
             if (checkBoxDrive.Checked)
             {
                 drive = "True";
@@ -203,7 +217,7 @@ namespace CameraDevice
             {
                 MySqlConnection conn = new MySqlConnection(connString);
                 conn.Open();
-                checkString = "update settings set drive='" + drive + "', email ='" + emailAlert + "', sendemail = '" + emailAdress + "', motionchoice1 = '" + setChoice + "', motionchoice2 = '" + setChoice2 + "', stream = '" + streamVideo + "', numberofrows = '" + rowsOfNumbers + "', openstatus = '" + setChoice3 + "', camera1 = '" + setChoice4 + "', camera2 = '" + setChoice5 + "', motionchoice3 = '" + setChoice6 + "' where id = 1;";
+                checkString = "update settings set drive='" + drive + "', email ='" + emailAlert + "', sendemail = '" + emailAdress + "', motionchoice1 = '" + setChoice + "', motionchoice2 = '" + setChoice2 + "', stream = '" + streamVideo + "', numberofrows = '" + rowsOfNumbers + "', openstatus = '" + setChoice3 + "', camera1 = '" + setChoice4 + "', camera2 = '" + setChoice5 + "', motionchoice3 = '" + setChoice6 + "', lamp1 = '" + setChoice7 + "'  where id = 1;";
                 Clipboard.SetText(checkString);
                 MySqlCommand command = new MySqlCommand(checkString, conn);
                 command.ExecuteReader();
@@ -280,7 +294,6 @@ namespace CameraDevice
                     buttonOk.Enabled = true;
                 }
             }
-
         }
 
         private void textBoxStream_TextChanged(object sender, EventArgs e)
@@ -293,7 +306,6 @@ namespace CameraDevice
             {
                 buttonOk.Enabled = false;
             }
-
         }
         private void textBoxEmailadress_TextChanged(object sender, EventArgs e)
         {
@@ -336,6 +348,7 @@ namespace CameraDevice
 
         private void textBoxRows_TextChanged(object sender, EventArgs e)
         {
+            checkChanges = true;
             if (textBoxRows.Text.Length > 0)
             {
                 buttonOk.Enabled = true;
@@ -356,31 +369,36 @@ namespace CameraDevice
         private void checkBoxEmail_CheckStateChanged(object sender, EventArgs e)
         {
             buttonOk.Enabled = true;
+            checkChanges = true;
         }
 
         private void checkBoxDrive_CheckStateChanged(object sender, EventArgs e)
         {
             buttonOk.Enabled = true;
+            checkChanges = true;
         }
 
         private void checkBoxDoorSensor1_CheckedChanged(object sender, EventArgs e)
         {
             buttonOk.Enabled = true;
+            checkChanges = true;
         }
 
         private void checkBoxMotionSensor1_CheckedChanged(object sender, EventArgs e)
         {
             buttonOk.Enabled = true;
+            checkChanges = true;
         }
 
         private void checkBoxMotionSensor2_CheckedChanged(object sender, EventArgs e)
         {
             buttonOk.Enabled = true;
+            checkChanges = true;
         }
 
         private void FormSettings_FormClosed(object sender, FormClosedEventArgs e)
         {
-            if (checkChanges != true)
+            if (checkChanges == true)
             {
                 MessageBox.Show("Changed settings were not updated.", "Camera Device");
             }
@@ -488,6 +506,81 @@ namespace CameraDevice
         private void checkBoxMotionSensor3_CheckStateChanged(object sender, EventArgs e)
         {
             buttonOk.Enabled = true;
+        }
+
+        private void comboBoxDelay_TextChanged(object sender, EventArgs e)
+        {
+            buttonOk.Enabled = true;
+        }
+
+        private void checkBoxLamp1_CheckStateChanged(object sender, EventArgs e)
+        {
+            buttonOk.Enabled = true;
+            if (checkBoxLamp1.Checked)
+            {
+                checkBoxLampDisable.Enabled = true;
+            }
+            else
+            {
+                checkBoxLampDisable.Enabled = false;
+            }
+        }
+
+        private void comboBoxDelay_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+        private void checkBoxLampDisable_CheckStateChanged(object sender, EventArgs e)
+        {
+            buttonOk.Enabled = true;
+        }
+
+        private void checkBoxLamp1_Click(object sender, EventArgs e)
+        {
+            bool check1, check2;
+            if (checkBoxLamp1.Checked)
+            {
+                check1 = true;
+            }
+            else
+            {
+                check1 = false;
+            }
+
+            if (checkBoxLampDisable.Checked)
+            {
+                check2 = true;
+            }
+            else
+            {
+                check2 = false;
+            }
+
+            if ((check1 == true) && (check2 == false))
+            {
+                setChoice7 = 1;
+            }
+            if (check1 == false)
+            {
+                setChoice7 = 0;
+            }
+        }
+
+        private void checkBoxLampDisable_Click(object sender, EventArgs e)
+        {
+            if (checkBoxLampDisable.Checked)
+            {
+                setChoice7 = 2;
+            }
+            else
+            {
+                setChoice7 = 1;
+            }
+        }
+
+        private void FormSettings_Activated(object sender, EventArgs e)
+        {
+            checkChanges = false;
         }
     }
 }

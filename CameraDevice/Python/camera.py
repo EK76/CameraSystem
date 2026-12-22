@@ -18,8 +18,56 @@ from rclone_python.remote_types import RemoteTypes
 from luma.core.interface.serial import i2c
 from luma.core.render import canvas
 from luma.oled.device import sh1106
+import json
+import paho.mqtt.client as mqtt
+import signal
 
 
+BROKER = "localhost"
+TOPIC = "zigbee2mqtt/wirelessmotion1"
+
+def on_connect(client, userdata, flags, rc, properties=None):
+    print("Connected")
+    client.subscribe(TOPIC)
+
+def recordVideoThread(deviceText, checkLeds):
+    try:
+        recordVideo(deviceText, checkLeds)
+    finally:
+        recordingLock.release()
+
+
+def on_message(client, userdata, msg):
+    payload = json.loads(msg.payload.decode())
+    if motionChoice3 != 1:
+        return
+    if payload.get("occupancy") != True:
+        return
+
+    print("MOTION DETECTED")
+
+    if lamp1 == 1 or lamp1 == 2:
+        print(datetime.datetime.now(), "PUBLISHING ON")
+        client.publish(
+            "zigbee2mqtt/wirelesslamp1/set",
+            '{"state":"ON"}'
+        )
+
+    if not recordingLock.acquire(blocking=False):
+        print("Recording already in progress")
+        return
+
+    print("Motion on wireless sensor 3.")
+
+    oledinfo("THE WIRELESS MOTION 3","WAS TRIGGERED","", "")
+    checkLeds = addmysqlrecord("Motion detected on wireless sensor 3.","0")
+    deviceText = "Wireless motion 3"
+
+    threading.Thread(
+        target=recordVideoThread,
+        args=(deviceText, checkLeds),
+        daemon=True
+    ).start()
 
 def recordVideo(deviceText, checkLeds):
   print("Recording feed.")
@@ -39,7 +87,7 @@ def recordVideo(deviceText, checkLeds):
     stream = cv2.VideoCapture(0)
     if not stream.isOpened():
       cameraCheck =True
-      addmysqlrecord("Camera 1 is not working." )
+      addmysqlrecord("Camera 1 is not working.","2")
       oledinfo("CAMERA1", "IS NOT WORKING.", "","")
       checkEmail = sendEmail("Camera 1 is not working.",cameraCheck)
       setText = ""
@@ -48,7 +96,7 @@ def recordVideo(deviceText, checkLeds):
     stream2 = cv2.VideoCapture(2)
     if not stream2.isOpened():
       cameraCheck = True
-      addmysqlrecord("Camera 2 is not working." )
+      addmysqlrecord("Camera 2 is not working.","2")
       oledinfo("CAMERA2", "IS NOT WORKING.", "","")
       checkEmail = sendEmail("Camera 2 is not working.",cameraCheck)
       setText2 = ""
@@ -150,7 +198,7 @@ def recordVideo(deviceText, checkLeds):
         except:
           greenLed1.off()
           redLed1.on()
-          addmysqlrecord("Camera 1 cloud share error." )
+          addmysqlrecord("Camera 1 cloud share error.", "2")
           oledinfo("CAMERA1", "CLOUD SHARE ERROR.", "","")
           checkEmail = sendEmail("Camera 1 cloud share error.", cameraCheck)
     if createVideo2 == True:
@@ -161,16 +209,18 @@ def recordVideo(deviceText, checkLeds):
         except:
           greenLed1.off()
           redLed1.on()
-          addmysqlrecord("Camera 2 cloud share error." )
+          addmysqlrecord("Camera 2 cloud share error.", "2")
           oledinfo("CAMERA2", "CLOUD SHARE ERROR.", "","")
           checkEmail = sendEmail("Camera 2 cloud share error.", cameraCheck)
     print("GDrive: " + createfolder2 + "/video_" + str(timefile) +".mp4")    
   setText3 = setText + setText2 + "were detected with " + deviceText + "."
   print(setText3)
+  code = 0
   if setText == ""  and setText2 == "":
     setText3 = "The cameras are either broken or disabled."
+    code = 2
     print(setText3)
-  addmysqlrecord(setText3)
+  addmysqlrecord(setText3,code)
   checkEmail = sendEmail(setText3, cameraCheck) 
   if cameraCheck == True:
     greenLed1.off()
@@ -179,8 +229,13 @@ def recordVideo(deviceText, checkLeds):
   
   if camera1 == 1:
     stream.release()
-  if camera2 == 2:
+  if camera2 == 1:
     stream2.release()  
+  if lamp1 == 2:
+    client.publish(
+      "zigbee2mqtt/wirelesslamp1/set",
+      '{"state":"OFF"}'
+    )
   print("Recording done.")
 
 
@@ -197,7 +252,7 @@ def sendEmail(infoText, cameraCheck):
     except Exception as e:
       if cameraCheck == False:
         oledinfo("FAILED TO SEND EMAIL", "","","")
-        addmysqlrecord("Failed to send email." )
+        addmysqlrecord("Failed to send email.", "2")
               
       print(f"Failed to send email2: {e}")
       checkEmail = False
@@ -207,12 +262,18 @@ def sendEmail(infoText, cameraCheck):
 
 def motionShow1():
   if motionChoice1 == 1:
+    if lamp1 == 1 or lamp1 == 2:
+      client.publish(
+        "zigbee2mqtt/wirelesslamp1/set",
+        '{"state":"ON"}'
+      )
+
     if not recordingLock.acquire(blocking=False):
       return
     try:
       print("Motion on sensor 1.")
       oledinfo("THE MOTION 1","WAS TRIGGED.","","")
-      checkLeds = addmysqlrecord("Motion detected on sensor 1." )
+      checkLeds = addmysqlrecord("Motion detected on sensor 1.","0" )
       deviceText = "Motion 1"
       recordVideo(deviceText, checkLeds)
     finally:
@@ -220,25 +281,36 @@ def motionShow1():
 
 def motionShow2():
   if motionChoice2 == 1:
+    if lamp1 == 1 or lamp1 == 2:
+      client.publish(
+        "zigbee2mqtt/wirelesslamp1/set",
+        '{"state":"ON"}'
+      )
     if not recordingLock.acquire(blocking=False):
       return
     try:  
       print("Motion on sensor 2.")
       oledinfo("THE MOTION 2","WAS TRIGGED", "","")
-      checkLeds = addmysqlrecord("Motion detected on sensor 2." )
+      checkLeds = addmysqlrecord("Motion detected on sensor 2.","0")
       deviceText = "Motion 2"
       recordVideo(deviceText, checkLeds)
     finally:
       recordingLock.release()
 
 def doorStatus():
+  if lamp1 == 1 or lamp1 == 2:
+    client.publish(
+      "zigbee2mqtt/wirelesslamp1/set",
+      '{"state":"ON"}'
+    )
+
   if detectChoice == 1:
     if not recordingLock.acquire(blocking=False):
       return
     try:  
       print ("Door is opened!") 
       oledinfo("THE DOOR SWITCH ", "WITH DETECTION 1", "","")
-      checkLeds = addmysqlrecord("The door was opened with detection 1.")
+      checkLeds = addmysqlrecord("The door was opened with detection 1.", "0")
       deviceText = "Detection 1"
       recordVideo(deviceText, checkLeds)
     finally:
@@ -254,12 +326,12 @@ def oledinfo(row1, row2, row3, row4):
     draw.text((5, 34), row3, fill="white")
     draw.text((5, 46), row4, fill="white")
 
-def addmysqlrecord(info):
+def addmysqlrecord(info, code):
   try:
     connection = mysql.connector.connect(**config)
     cursor = connection.cursor()
-    query = "insert into cameralogs (logtext) VALUES (%s)"
-    cursor.execute(query, (info,))
+    query = "insert into cameralogs (logtext, infocode) VALUES (%s, %s)"
+    cursor.execute(query, (info, code))
     connection.commit()
     greenLed1.on()
     redLed1.off()
@@ -290,6 +362,30 @@ def addmysqlrecord(info):
     except:
       pass
 
+def cleanup(signum, frame):
+    print("Closing program and cleaning up resources.")
+
+    try:
+        device.cleanup()
+    except Exception as e:
+        print(e)
+
+    try:
+        redLed1.off()
+        greenLed1.off()
+        motionLed1.off()
+        motionLed2.off()
+        detectLed1.off()
+    except Exception as e:
+        GPIO.cleanup()
+    except Exception as e:
+        print(e)
+        
+    sys.exit(0)
+
+signal.signal(signal.SIGTERM, cleanup)
+signal.signal(signal.SIGINT, cleanup)
+
 try:
   serial = i2c(port=1, address=0x3C)
   device = sh1106(serial, width=128, height=64, rotate=0)
@@ -306,6 +402,7 @@ try:
   greenLed1.on()
   username = 'ken.ekholm76@gmail.com'
   password = os.environ["googlemessage"]
+  count = 0
 
   config = {
     'host':'localhost',
@@ -328,6 +425,9 @@ try:
     motionChoice1 = row[9]
     camera1 = row[10]
     camera2 = row[11]
+    motionChoice3 = row[12]
+    lamp1 = row[13]
+    
     connection.commit()
     cursor.close()
   except mysql.connector.Error as e:
@@ -357,13 +457,21 @@ try:
   else:
     motionLed1.off()
 
-  oledinfo("Cameradevice", "version 1.3", "Ken Ekholm", "Copyright 2026")
-  addmysqlrecord("Camera device started.")
+  oledinfo("Cameradevice", "version 3.41", "Ken Ekholm", "Copyright 2026")
+  addmysqlrecord("Camera device started.", "0")
 
+  client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+  client.on_connect = on_connect
+  client.on_message = on_message
+  client.connect(BROKER, 1883)
+  client.loop_start()
+  
   while True:
     statusOpen.when_released = doorStatus
     motionSensor1.when_motion = motionShow1
     motionSensor2.when_motion = motionShow2
+
+  
 
 except KeyboardInterrupt:
     print("Exit!")

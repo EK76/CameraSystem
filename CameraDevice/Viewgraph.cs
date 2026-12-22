@@ -171,7 +171,6 @@ namespace CameraDevice
                     if (result.PointIndex >= 0)
                     {
                         setValue = chartView.Series[0].Points[result.PointIndex].AxisLabel;
-
                     }
                     setString = "select * from cameralogs where infocode = '" + (Convert.ToInt32(setValue)) + "';";
                     setColumn = "Infocode " + (Convert.ToInt32(setValue)) + " is selected";

@@ -51,13 +51,16 @@
             checkBoxUsbCamera1 = new CheckBox();
             checkBoxUsbCamera2 = new CheckBox();
             checkBoxMotionSensor3 = new CheckBox();
+            labelText8 = new Label();
+            checkBoxLamp1 = new CheckBox();
+            checkBoxLampDisable = new CheckBox();
             SuspendLayout();
             // 
             // buttonOk
             // 
             buttonOk.Enabled = false;
             buttonOk.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            buttonOk.Location = new Point(340, 520);
+            buttonOk.Location = new Point(335, 572);
             buttonOk.Margin = new Padding(4, 3, 4, 3);
             buttonOk.Name = "buttonOk";
             buttonOk.Size = new Size(96, 25);
@@ -69,7 +72,7 @@
             // buttonCancel
             // 
             buttonCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            buttonCancel.Location = new Point(457, 520);
+            buttonCancel.Location = new Point(452, 572);
             buttonCancel.Margin = new Padding(4, 3, 4, 3);
             buttonCancel.Name = "buttonCancel";
             buttonCancel.Size = new Size(96, 25);
@@ -81,7 +84,7 @@
             // textBoxEmailadress
             // 
             textBoxEmailadress.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            textBoxEmailadress.Location = new Point(20, 293);
+            textBoxEmailadress.Location = new Point(15, 345);
             textBoxEmailadress.Margin = new Padding(4, 3, 4, 3);
             textBoxEmailadress.Name = "textBoxEmailadress";
             textBoxEmailadress.Size = new Size(241, 25);
@@ -93,7 +96,7 @@
             labelText.AutoSize = true;
             labelText.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             labelText.ForeColor = Color.Black;
-            labelText.Location = new Point(20, 274);
+            labelText.Location = new Point(15, 326);
             labelText.Margin = new Padding(4, 0, 4, 0);
             labelText.Name = "labelText";
             labelText.Size = new Size(85, 17);
@@ -115,7 +118,7 @@
             // 
             panel1.BackColor = SystemColors.ControlText;
             panel1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            panel1.Location = new Point(3, 231);
+            panel1.Location = new Point(-2, 283);
             panel1.Margin = new Padding(4, 3, 4, 3);
             panel1.Name = "panel1";
             panel1.Size = new Size(550, 1);
@@ -125,7 +128,7 @@
             // 
             checkBoxEmail.AutoSize = true;
             checkBoxEmail.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            checkBoxEmail.Location = new Point(20, 251);
+            checkBoxEmail.Location = new Point(15, 303);
             checkBoxEmail.Margin = new Padding(4, 3, 4, 3);
             checkBoxEmail.Name = "checkBoxEmail";
             checkBoxEmail.Size = new Size(140, 21);
@@ -137,7 +140,7 @@
             // textBoxStream
             // 
             textBoxStream.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            textBoxStream.Location = new Point(20, 342);
+            textBoxStream.Location = new Point(15, 394);
             textBoxStream.Margin = new Padding(4, 3, 4, 3);
             textBoxStream.Name = "textBoxStream";
             textBoxStream.Size = new Size(54, 25);
@@ -149,7 +152,7 @@
             // 
             labelText3.AutoSize = true;
             labelText3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            labelText3.Location = new Point(20, 321);
+            labelText3.Location = new Point(15, 373);
             labelText3.Margin = new Padding(4, 0, 4, 0);
             labelText3.Name = "labelText3";
             labelText3.Size = new Size(228, 17);
@@ -160,7 +163,7 @@
             // 
             panel2.BackColor = SystemColors.ControlText;
             panel2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            panel2.Location = new Point(13, 471);
+            panel2.Location = new Point(8, 523);
             panel2.Margin = new Padding(4, 3, 4, 3);
             panel2.Name = "panel2";
             panel2.Size = new Size(550, 1);
@@ -170,7 +173,7 @@
             // 
             checkBoxDrive.AutoSize = true;
             checkBoxDrive.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            checkBoxDrive.Location = new Point(20, 373);
+            checkBoxDrive.Location = new Point(15, 425);
             checkBoxDrive.Margin = new Padding(4, 3, 4, 3);
             checkBoxDrive.Name = "checkBoxDrive";
             checkBoxDrive.Size = new Size(111, 21);
@@ -181,7 +184,7 @@
             // 
             // textBoxRows
             // 
-            textBoxRows.Location = new Point(20, 431);
+            textBoxRows.Location = new Point(15, 483);
             textBoxRows.Name = "textBoxRows";
             textBoxRows.Size = new Size(54, 22);
             textBoxRows.TabIndex = 16;
@@ -191,7 +194,7 @@
             // labelText5
             // 
             labelText5.AutoSize = true;
-            labelText5.Location = new Point(20, 407);
+            labelText5.Location = new Point(15, 459);
             labelText5.Name = "labelText5";
             labelText5.Size = new Size(241, 16);
             labelText5.TabIndex = 17;
@@ -200,7 +203,7 @@
             // labelDateModified
             // 
             labelDateModified.AutoSize = true;
-            labelDateModified.Location = new Point(15, 485);
+            labelDateModified.Location = new Point(10, 537);
             labelDateModified.Name = "labelDateModified";
             labelDateModified.Size = new Size(50, 16);
             labelDateModified.TabIndex = 21;
@@ -209,7 +212,7 @@
             // labelText6
             // 
             labelText6.AutoSize = true;
-            labelText6.Location = new Point(15, 171);
+            labelText6.Location = new Point(15, 159);
             labelText6.Name = "labelText6";
             labelText6.Size = new Size(148, 16);
             labelText6.TabIndex = 28;
@@ -218,7 +221,7 @@
             // checkBoxDoorSensor1
             // 
             checkBoxDoorSensor1.AutoSize = true;
-            checkBoxDoorSensor1.Location = new Point(15, 205);
+            checkBoxDoorSensor1.Location = new Point(15, 194);
             checkBoxDoorSensor1.Name = "checkBoxDoorSensor1";
             checkBoxDoorSensor1.Size = new Size(109, 20);
             checkBoxDoorSensor1.TabIndex = 29;
@@ -296,11 +299,47 @@
             checkBoxMotionSensor3.CheckedChanged += checkBoxMotionSensor3_CheckedChanged;
             checkBoxMotionSensor3.CheckStateChanged += checkBoxMotionSensor3_CheckStateChanged;
             // 
+            // labelText8
+            // 
+            labelText8.AutoSize = true;
+            labelText8.Location = new Point(15, 229);
+            labelText8.Name = "labelText8";
+            labelText8.Size = new Size(163, 16);
+            labelText8.TabIndex = 36;
+            labelText8.Text = "Enable / disable lamp.";
+            // 
+            // checkBoxLamp1
+            // 
+            checkBoxLamp1.AutoSize = true;
+            checkBoxLamp1.Location = new Point(18, 257);
+            checkBoxLamp1.Name = "checkBoxLamp1";
+            checkBoxLamp1.Size = new Size(64, 20);
+            checkBoxLamp1.TabIndex = 37;
+            checkBoxLamp1.Text = "Lamp";
+            checkBoxLamp1.UseVisualStyleBackColor = true;
+            checkBoxLamp1.CheckStateChanged += checkBoxLamp1_CheckStateChanged;
+            checkBoxLamp1.Click += checkBoxLamp1_Click;
+            // 
+            // checkBoxLampDisable
+            // 
+            checkBoxLampDisable.AutoSize = true;
+            checkBoxLampDisable.Location = new Point(100, 257);
+            checkBoxLampDisable.Name = "checkBoxLampDisable";
+            checkBoxLampDisable.Size = new Size(225, 20);
+            checkBoxLampDisable.TabIndex = 38;
+            checkBoxLampDisable.Text = "Turn lamp off after recording.";
+            checkBoxLampDisable.UseVisualStyleBackColor = true;
+            checkBoxLampDisable.CheckStateChanged += checkBoxLampDisable_CheckStateChanged;
+            checkBoxLampDisable.Click += checkBoxLampDisable_Click;
+            // 
             // FormSettings
             // 
             AutoScaleDimensions = new SizeF(9F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(576, 557);
+            ClientSize = new Size(576, 605);
+            Controls.Add(checkBoxLampDisable);
+            Controls.Add(checkBoxLamp1);
+            Controls.Add(labelText8);
             Controls.Add(checkBoxMotionSensor3);
             Controls.Add(checkBoxUsbCamera2);
             Controls.Add(checkBoxUsbCamera1);
@@ -330,6 +369,7 @@
             Name = "FormSettings";
             ShowIcon = false;
             Text = "Camera Device";
+            Activated += FormSettings_Activated;
             FormClosed += FormSettings_FormClosed;
             Load += FormSettings_Load;
             ResumeLayout(false);
@@ -361,5 +401,8 @@
         private CheckBox checkBoxUsbCamera1;
         private CheckBox checkBoxUsbCamera2;
         private CheckBox checkBoxMotionSensor3;
+        private Label labelText8;
+        private CheckBox checkBoxLamp1;
+        private CheckBox checkBoxLampDisable;
     }
 }

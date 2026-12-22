@@ -238,10 +238,18 @@ namespace CameraDevice
             showSensorValue();
             selectedStoragePath = "\\\\cameradevice\\camerasystem";
             readFolder(selectedStoragePath);
+            password = HomeAssistant.Properties.Settings.Default.Password;
         }
 
         private void comboBoxFolders_SelectedIndexChanged(object sender, EventArgs e)
         {
+            playVideoToolStripMenuItem.Enabled = false;
+            playVideoToolStripMenuItem2.Enabled = false;
+            axWindowsMediaPlayer1.Ctlcontrols.stop();
+            axWindowsMediaPlayer1.currentPlaylist.clear();
+            labelFileSize.Text = "Video file size: ";
+            labelFileDate.Text = "Video creation date: ";
+            labelFileDuration.Text = "Video duration: ";
             listAllVideos = videoFolder + "\\" + comboBoxFolders.Text;
             listBoxVideos.Items.Clear();
             countFiles = 0;
@@ -293,12 +301,14 @@ namespace CameraDevice
             {
                 labelFileDate.Visible = false;
                 labelFileSize.Visible = false;
+                labelFileDuration.Visible = false;
                 showVideoDetailsToolStripMenuItem.Checked = false;
             }
             else
             {
                 labelFileDate.Visible = true;
                 labelFileSize.Visible = true;
+                labelFileDuration.Visible = true;
                 showVideoDetailsToolStripMenuItem.Checked = true;
             }
         }
@@ -631,7 +641,7 @@ namespace CameraDevice
                 System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
                 startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
                 startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/C ssh camerauser@cameradevice sudo /home/camerauser/camerasystem/camerarestart.sh";
+                startInfo.Arguments = "/C ssh camerauser@cameradevice sudo /home/camerauser/camerasystem/camerareboot.sh";
                 process.StartInfo = startInfo;
                 process.Start();
                 MessageBox.Show("Device has been restarted", "Camera Device");
@@ -640,7 +650,7 @@ namespace CameraDevice
 
         private void shutdownDeviceToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-            password = HomeAssistant.Properties.Settings.Default.Password;
+
             DialogResult dialogResult = MessageBox.Show("Are you sure to shutdown the device", "Camera Device", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
@@ -659,6 +669,44 @@ namespace CameraDevice
         {
             FormUpdatedevice updatedevice = new FormUpdatedevice();
             updatedevice.ShowDialog();
+        }
+
+        private void turnOffLampToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DialogResult dialogResult = MessageBox.Show("Are you sure to turn off the lamp?", "Camera Device", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
+            {
+                System.Diagnostics.Process process = new System.Diagnostics.Process();
+                System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
+                startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
+                startInfo.FileName = "cmd.exe";
+                startInfo.Arguments = "/C ssh camerauser@cameradevice \"mosquitto_pub -t \\\"zigbee2mqtt/0xa4c138be5c9022ed/set\\\" -m '{\\\"state\\\":\\\"OFF\\\"}'\"";
+
+                startInfo.RedirectStandardOutput = true;
+                startInfo.UseShellExecute = false;
+
+                using (Process p = Process.Start(startInfo))
+                {
+                    string output = p.StandardOutput.ReadToEnd();
+                    p.WaitForExit();
+
+                }
+            }
+        }
+
+        private void restartServiceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DialogResult dialogResult = MessageBox.Show("Are you sure to restart the Camera Device service?", "Camera Device", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
+            {
+                System.Diagnostics.Process process = new System.Diagnostics.Process();
+                System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo();
+                startInfo.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden;
+                startInfo.FileName = "cmd.exe";
+                startInfo.Arguments = "/C ssh camerauser@cameradevice sudo /home/camerauser/camerasystem/camerarestart.sh";
+                process.StartInfo = startInfo;
+                process.Start();
+            }
         }
     }
 }
